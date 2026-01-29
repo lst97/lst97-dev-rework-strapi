@@ -5,12 +5,20 @@
   "description": "A Strapi application",
   "scripts": {
     "build": "strapi build",
+    "check": "biome check .",
+    "check:fix": "biome check --write .",
     "console": "strapi console",
     "deploy": "strapi deploy",
     "dev": "strapi develop",
     "develop": "strapi develop",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
     "start": "strapi start",
     "strapi": "strapi",
+    "reset:db": "tsx ./scripts/reset-db.ts",
+    "seed:admin": "tsx ./scripts/seed-admin.ts",
     "upgrade": "npx @strapi/upgrade latest",
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },
@@ -18,21 +26,25 @@
     "@strapi/plugin-cloud": "5.34.0",
     "@strapi/plugin-users-permissions": "5.34.0",
     "@strapi/strapi": "5.34.0",
-    "pg": "8.8.0",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-router-dom": "^6.0.0",
-    "styled-components": "^6.0.0"
+    "pg": "8.17.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.3.8",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "typescript": "^5"
+    "@biomejs/biome": "^2.3.13",
+    "@tsconfig/node16": "^16.1.8",
+    "@types/node": "^25.1.0",
+    "@types/react": "^18.3.27",
+    "@types/react-dom": "^18.3.7",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
   },
   "engines": {
-    "node": ">=20.0.0 <=24.x.x",
-    "npm": ">=6.0.0"
+    "node": ">=22.0.0 <=24.x.x",
+    "pnpm": ">=10.0.0"
   },
   "strapi": {
     "uuid": "cde67a6f-20dc-4e56-870a-b866a2c26f03",
